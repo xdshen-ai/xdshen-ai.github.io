@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xudong Shen · 沈旭东</title>
+  <meta name="description" content="Xudong Shen (沈旭东) — undergraduate at SCUT, incoming Tsinghua University graduate student. Research in LLMs, speech synthesis, multimodal & information extraction." />
+  <link rel="icon" type="image/png" href="images/favicon-192x192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/site/styles.css" />
+</head>
+<body>
+  <!-- Animated neural-network background -->
+  <canvas id="neural-bg"></canvas>
+  <div class="grid-overlay"></div>
+  <div class="noise-overlay"></div>
+
+  <!-- Custom cursor glow -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <a href="#home" class="nav-logo">
+      <span class="logo-bracket">&lt;</span>XS<span class="logo-bracket">/&gt;</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#research" class="nav-link">Research</a></li>
+      <li><a href="#publications" class="nav-link">Publications</a></li>
+      <li><a href="#honors" class="nav-link">Honors</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="hero-greeting" data-reveal>
+          <span class="status-dot"></span> Available for research collaboration
+        </p>
+        <h1 class="hero-name" data-reveal>
+          Xudong&nbsp;Shen
+          <span class="hero-name-cn">沈旭东</span>
+        </h1>
+        <h2 class="hero-role" data-reveal>
+          <span class="prompt">&gt;</span>
+          <span id="typed"></span><span class="caret">_</span>
+        </h2>
+        <p class="hero-desc" data-reveal>
+          Master's student @ <strong>Tsinghua SIGS</strong> · B.Eng. from <strong>SCUT</strong>.
+          Building the future of <strong>Large Language Models</strong>, speech &amp; multimodal intelligence.
+        </p>
+        <div class="hero-actions" data-reveal>
+          <a href="#publications" class="btn btn-primary">
+            <i class="fa-solid fa-flask"></i> View Research
+          </a>
+          <a href="assets/Resume.pdf" target="_blank" class="btn btn-ghost">
+            <i class="fa-solid fa-file-lines"></i> Curriculum Vitae
+          </a>
+        </div>
+        <div class="hero-socials" data-reveal>
+          <a href="https://github.com/xdshen-ai" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="mailto:se3048xdshen@mail.scut.edu.cn" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+          <a href="https://arxiv.org/abs/2506.00894" target="_blank" aria-label="arXiv"><i class="fa-solid fa-book-open"></i></a>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-reveal>
+        <div class="avatar-ring">
+          <div class="avatar-orbit"></div>
+          <div class="avatar-orbit orbit-2"></div>
+          <div class="avatar-frame">
+            <img src="images/head.jpg" alt="Xudong Shen" />
+          </div>
+          <span class="orbit-chip chip-1"><i class="fa-solid fa-brain"></i> LLM</span>
+          <span class="orbit-chip chip-2"><i class="fa-solid fa-wave-square"></i> Speech</span>
+          <span class="orbit-chip chip-3"><i class="fa-solid fa-layer-group"></i> Multimodal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats" data-reveal>
+      <div class="stat"><span class="stat-num" data-count="3">0</span><span class="stat-label">CCF-A Papers</span></div>
+      <div class="stat"><span class="stat-num" data-count="2026">0</span><span class="stat-label">M.S. @ Tsinghua SIGS</span></div>
+      <div class="stat"><span class="stat-num" data-count="1">0</span><span class="stat-label">National Scholarship</span></div>
+      <div class="stat"><span class="stat-num" data-count="5">0</span><span class="stat-label">Research Topics</span></div>
+    </div>
+
+    <a href="#about" class="scroll-cue" aria-label="Scroll down">
+      <span></span>
+    </a>
+  </header>
+
+  <main>
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="section-head" data-reveal>
+        <span class="section-index">01</span>
+        <h2 class="section-title">About<span class="dot">.</span></h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="about-grid">
+        <div class="about-text" data-reveal>
+          <p>
+            <strong>Xudong Shen</strong> is a master's student at the
+            <strong>Tsinghua Shenzhen International Graduate School</strong>, under the supervision of Prof.
+            <a href="https://www.sigs.tsinghua.edu.cn/zywu/list.htm" target="_blank">Zhiyong Wu</a>.
+            He received his bachelor's degree in engineering from the School of Software,
+            <strong>South China University of Technology</strong>.
+          </p>
+          <p>
+            He has published CCF-A papers at <strong>ACL-2026 Main</strong>, <strong>ACL-2025 Findings</strong>
+            and <strong>IJCAI-2025</strong>.
+            He was awarded the <strong>Guangdong Outstanding Student</strong> (2021, fewer than ~300 students
+            province-wide) and the <strong>National Scholarship</strong> (2024).
+          </p>
+          <p class="about-cn">
+            沈旭东是清华大学深圳国际研究生院的一名硕士生，师从吴志勇教授。他在华南理工大学软件学院获得工学学士学位。
+            曾在 ACL-2026 主会、ACL-2025 Findings 和 IJCAI-2025 上发表 CCF-A 类论文，获 2021 年广东省优秀学生与 2024 年国家奖学金。
+            业余喜欢跑步、引体向上和羽毛球等运动。
+          </p>
+          <div class="about-tags">
+            <span><i class="fa-solid fa-location-dot"></i> Shenzhen, China</span>
+            <span><i class="fa-solid fa-graduation-cap"></i> SCUT → Tsinghua SIGS</span>
+            <span><i class="fa-solid fa-person-running"></i> Running · Badminton</span>
+          </div>
+        </div>
+        <aside class="about-card" data-reveal>
+          <div class="card-header">
+            <span class="card-dot red"></span>
+            <span class="card-dot yellow"></span>
+            <span class="card-dot green"></span>
+            <span class="card-file">profile.json</span>
+          </div>
+          <pre class="code-block"><code><span class="c-key">"name"</span>: <span class="c-str">"Xudong Shen / 沈旭东"</span>,
+<span class="c-key">"affiliation"</span>: <span class="c-str">"Tsinghua SIGS (M.S.)"</span>,
+<span class="c-key">"alma_mater"</span>: <span class="c-str">"SCUT, School of Software"</span>,
+<span class="c-key">"advisor"</span>: <span class="c-str">"Prof. Zhiyong Wu"</span>,
+<span class="c-key">"location"</span>: <span class="c-str">"Shenzhen, China"</span>,
+<span class="c-key">"focus"</span>: [<span class="c-str">"LLM"</span>, <span class="c-str">"Speech"</span>, <span class="c-str">"Multimodal"</span>],
+<span class="c-key">"status"</span>: <span class="c-bool">"researching"</span></code></pre>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section class="section" id="research">
+      <div class="section-head" data-reveal>
+        <span class="section-index">02</span>
+        <h2 class="section-title">Research Interests<span class="dot">.</span></h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="research-grid">
+        <article class="research-card" data-reveal>
+          <i class="fa-solid fa-robot card-icon"></i>
+          <h3>Large Language Models</h3>
+          <p>Reasoning, code migration benchmarks, and the capabilities &amp; limits of modern LLMs.</p>
+        </article>
+        <article class="research-card" data-reveal>
+          <i class="fa-solid fa-microphone-lines card-icon"></i>
+          <h3>Speech Synthesis</h3>
+          <p>Expressive text-to-speech and generative modeling of natural human voice.</p>
+        </article>
+        <article class="research-card" data-reveal>
+          <i class="fa-solid fa-wave-square card-icon"></i>
+          <h3>Large Audio Models</h3>
+          <p>Unified audio understanding and generation at scale.</p>
+        </article>
+        <article class="research-card" data-reveal>
+          <i class="fa-solid fa-diagram-project card-icon"></i>
+          <h3>Multimodal LLMs</h3>
+          <p>Bridging vision, language and audio into unified multimodal reasoning systems.</p>
+        </article>
+        <article class="research-card" data-reveal>
+          <i class="fa-solid fa-magnifying-glass-chart card-icon"></i>
+          <h3>Information Extraction</h3>
+          <p>Multimodal information extraction with collaborative multi-expert architectures.</p>
+        </article>
+        <article class="research-card" data-reveal>
+          <i class="fa-solid fa-language card-icon"></i>
+          <h3>Natural Language Processing</h3>
+          <p>Core NLP — understanding, generation and structured prediction.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section class="section" id="publications">
+      <div class="section-head" data-reveal>
+        <span class="section-index">03</span>
+        <h2 class="section-title">Publications<span class="dot">.</span></h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="pub-list">
+        <article class="pub-item" data-reveal>
+          <div class="pub-venue"><span>ACL 2026</span><small>Main · CCF-A</small></div>
+          <div class="pub-body">
+            <h3>Truth or Sophistry? LoFa: A Benchmark for LLM Robustness Against Logical Fallacies</h3>
+            <p class="pub-authors">
+              <strong>Xudong Shen*</strong>, Li Yuan*, Ye Chen, Xin Wu, Yi Cai, Zhiyong Wu&dagger;
+            </p>
+            <p class="pub-note"><i class="fa-solid fa-star"></i> &lowast; Equal contribution&nbsp;&nbsp;&dagger; Corresponding author</p>
+            <div class="pub-links">
+              <span class="pub-soon"><i class="fa-solid fa-hourglass-half"></i> arXiv coming soon</span>
+            </div>
+          </div>
+        </article>
+        <article class="pub-item" data-reveal>
+          <div class="pub-venue"><span>ACL 2025</span><small>Findings · CCF-A</small></div>
+          <div class="pub-body">
+            <h3>CODEMENV: Benchmarking Large Language Models on Code Migration</h3>
+            <p class="pub-authors">
+              Keyuan Cheng*, <strong>Xudong Shen*</strong>, Yihao Yang*, Tengyue Wang, Yang Cao,
+              Muhammad Asif Ali, Hanbin Wang, Lijie Hu, Di Wang
+            </p>
+            <p class="pub-note"><i class="fa-solid fa-star"></i> &lowast; Equal contribution</p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2506.00894" target="_blank"><i class="fa-solid fa-file-pdf"></i> arXiv:2506.00894</a>
+            </div>
+          </div>
+        </article>
+        <article class="pub-item" data-reveal>
+          <div class="pub-venue"><span>IJCAI 2025</span><small>Main · CCF-A</small></div>
+          <div class="pub-body">
+            <h3>Collaborative Multi-LoRA Experts with Achievement-based Multi-Tasks Loss for Unified Multimodal Information Extraction</h3>
+            <p class="pub-authors">
+              Li Yuan, Yi Cai, <strong>Xudong Shen</strong>, Qing Li, Qingbao Huang, Zikun Deng, Tao Wang
+            </p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2505.06303" target="_blank"><i class="fa-solid fa-file-pdf"></i> arXiv:2505.06303</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- HONORS -->
+    <section class="section" id="honors">
+      <div class="section-head" data-reveal>
+        <span class="section-index">04</span>
+        <h2 class="section-title">Honors &amp; Education<span class="dot">.</span></h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item" data-reveal>
+          <div class="tl-marker"></div>
+          <div class="tl-content">
+            <span class="tl-date">2026 —</span>
+            <h3>M.S. Student, Tsinghua Shenzhen International Graduate School</h3>
+            <p>Master's studies advised by Prof. Zhiyong Wu, in Shenzhen.</p>
+          </div>
+        </div>
+        <div class="tl-item" data-reveal>
+          <div class="tl-marker"></div>
+          <div class="tl-content">
+            <span class="tl-date">2024</span>
+            <h3>National Scholarship</h3>
+            <p>China's highest-level scholarship for undergraduate students.</p>
+          </div>
+        </div>
+        <div class="tl-item" data-reveal>
+          <div class="tl-marker"></div>
+          <div class="tl-content">
+            <span class="tl-date">2022 – 2026</span>
+            <h3>B.Eng., School of Software, SCUT</h3>
+            <p>South China University of Technology.</p>
+          </div>
+        </div>
+        <div class="tl-item" data-reveal>
+          <div class="tl-marker"></div>
+          <div class="tl-content">
+            <span class="tl-date">2021</span>
+            <h3>Guangdong Outstanding Student</h3>
+            <p>Province-wide honor awarded to fewer than ~300 students.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="section-head" data-reveal>
+        <span class="section-index">05</span>
+        <h2 class="section-title">Get in Touch<span class="dot">.</span></h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="contact-box" data-reveal>
+        <h3>Let's build something intelligent together.</h3>
+        <p>Open to research collaborations, discussions on LLMs, speech &amp; multimodal AI.</p>
+        <a href="mailto:se3048xdshen@mail.scut.edu.cn" class="btn btn-primary btn-lg">
+          <i class="fa-solid fa-paper-plane"></i> se3048xdshen@mail.scut.edu.cn
+        </a>
+        <div class="contact-socials">
+          <a href="https://github.com/xdshen-ai" target="_blank"><i class="fa-brands fa-github"></i> xdshen-ai</a>
+          <a href="assets/Resume.pdf" target="_blank"><i class="fa-solid fa-file-lines"></i> Resume</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Xudong Shen · 沈旭东 — Designed &amp; built with <i class="fa-solid fa-heart"></i> and a little AI.</p>
+  </footer>
+
+  <script src="assets/site/script.js"></script>
+</body>
+</html>
