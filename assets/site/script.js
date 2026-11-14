@@ -8,6 +8,16 @@
 
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const toastEl = document.getElementById("toast");
+  let toastTimer = 0;
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-visible"); }, 2200);
+  }
+
   /* ---------- Year ---------- */
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -43,6 +53,7 @@
   /* ---------- Navbar scroll state + scroll progress + active link ---------- */
   const navbar = document.getElementById("navbar");
   const progress = document.getElementById("scrollProgress");
+  const toTopBtn = document.getElementById("toTop");
   const sections = Array.from(document.querySelectorAll("section[id], header[id]"));
   const navLinkEls = Array.from(document.querySelectorAll(".nav-link"));
 
@@ -51,6 +62,12 @@
     if (navbar) navbar.classList.toggle("scrolled", y > 40);
     const h = document.documentElement.scrollHeight - window.innerHeight;
     if (progress) progress.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
+
+    if (toTopBtn) {
+      const show = y > 650;
+      toTopBtn.classList.toggle("is-visible", show);
+      toTopBtn.tabIndex = show ? 0 : -1;
+    }
 
     let current = "home";
     for (const sec of sections) {
@@ -214,6 +231,7 @@
         const old = btn.textContent;
         btn.textContent = "Copied!";
         btn.classList.add("copied");
+        showToast("BibTeX copied to clipboard");
         setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1600);
       };
       const fallback = () => {
@@ -358,4 +376,267 @@
 
     raf = requestAnimationFrame(draw);
   }
+
+  /* ---------- Publication abstracts ---------- */
+  document.querySelectorAll(".pub-toggle").forEach(function (btn) {
+    const panel = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!panel) return;
+    btn.addEventListener("click", function () {
+      const open = panel.hasAttribute("hidden");
+      if (open) panel.removeAttribute("hidden");
+      else panel.setAttribute("hidden", "");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
+
+  /* ---------- Publication topic filters ---------- */
+  const filterBar = document.querySelector(".pub-filter");
+  if (filterBar) {
+    const chips = Array.from(filterBar.querySelectorAll(".filter-chip"));
+    const pubItems = Array.from(document.querySelectorAll(".pub-item"));
+    const filterStatus = document.getElementById("pubFilterStatus");
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        const filter = chip.dataset.filter;
+        chips.forEach(function (c) {
+          const active = c === chip;
+          c.classList.toggle("is-active", active);
+          c.setAttribute("aria-pressed", String(active));
+        });
+        let count = 0;
+        pubItems.forEach(function (item) {
+          const topics = (item.dataset.topics || "").split(/\s+/);
+          const match = filter === "all" || topics.indexOf(filter) !== -1;
+          item.classList.toggle("is-dimmed", !match);
+          if (match) count++;
+        });
+        if (filterStatus) {
+          filterStatus.textContent = filter === "all"
+            ? "Showing all " + pubItems.length + " publications."
+            : "Showing " + count + " publication" + (count === 1 ? "" : "s") + " on " + chip.dataset.label + ".";
+        }
+      });
+    });
+  }
+
+  /* ---------- Back to top ---------- */
+  if (toTopBtn) {
+    toTopBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+    });
+  }
+
+  /* ---------- Command palette (⌘K) ---------- */
+  const cmdkOverlay = document.getElementById("cmdkOverlay");
+  const cmdkTrigger = document.getElementById("cmdkTrigger");
+  const cmdkInput = document.getElementById("cmdkInput");
+  const cmdkList = document.getElementById("cmdkList");
+  const cmdkClose = document.getElementById("cmdkClose");
+
+  if (cmdkOverlay && cmdkTrigger && cmdkInput && cmdkList) {
+    const cmdkItems = [];
+    let cmdkResults = [];
+    let cmdkActive = 0;
+    let cmdkLastFocus = null;
+
+    function addCmdk(label, hint, run) {
+      cmdkItems.push({ label: label, hint: hint, run: run });
+    }
+
+    function copyText(text, message) {
+      const finish = function () { showToast(message || "Copied to clipboard"); };
+      const fallback = function () {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); finish(); }
+        catch (err) { showToast("Copy failed — please select manually"); }
+        ta.remove();
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(finish).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function openPaper(item) {
+      if (!item) return;
+      const toggle = item.querySelector(".pub-toggle");
+      if (toggle && toggle.getAttribute("aria-expanded") !== "true") toggle.click();
+      item.classList.add("is-target");
+      item.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "center" });
+      setTimeout(function () { item.classList.remove("is-target"); }, 2200);
+    }
+
+    // Sections
+    document.querySelectorAll(".nav-link").forEach(function (a) {
+      const label = a.textContent.trim();
+      addCmdk(label, "Section", function () {
+        closeCmdk();
+        const href = a.getAttribute("href");
+        if (href) window.location.hash = href;
+      });
+    });
+
+    // Papers
+    document.querySelectorAll(".pub-item").forEach(function (item) {
+      const titleEl = item.querySelector("h3");
+      if (!titleEl) return;
+      const venueEl = item.querySelector(".pub-venue span");
+      const title = titleEl.textContent.trim();
+      addCmdk(title, venueEl ? venueEl.textContent.trim() : "Paper", function () {
+        closeCmdk();
+        openPaper(item);
+      });
+    });
+
+    // Actions
+    const mailLink = document.querySelector('#contact a[href^="mailto:"]');
+    if (mailLink) {
+      addCmdk("Copy email address", "Action", function () {
+        closeCmdk();
+        copyText(mailLink.getAttribute("href").replace(/^mailto:/, ""), "Email copied to clipboard");
+      });
+    }
+    addCmdk("Open CV (PDF)", "Action", function () {
+      closeCmdk();
+      window.open("assets/Resume.pdf", "_blank", "noopener,noreferrer");
+    });
+    addCmdk("GitHub profile", "Link", function () {
+      closeCmdk();
+      window.open("https://github.com/xdshen-ai", "_blank", "noopener,noreferrer");
+    });
+    addCmdk("Google Scholar", "Link", function () {
+      closeCmdk();
+      window.open("https://scholar.google.com/citations?user=QY_gEDsAAAAJ&hl=en", "_blank", "noopener,noreferrer");
+    });
+
+    function setCmdkActive(index, scroll) {
+      if (!cmdkResults.length) return;
+      cmdkActive = (index + cmdkResults.length) % cmdkResults.length;
+      const options = Array.from(cmdkList.children);
+      options.forEach(function (li, i) {
+        if (i === cmdkActive) {
+          li.setAttribute("aria-selected", "true");
+          cmdkInput.setAttribute("aria-activedescendant", li.id);
+          if (scroll) li.scrollIntoView({ block: "nearest" });
+        } else {
+          li.setAttribute("aria-selected", "false");
+        }
+      });
+    }
+
+    function renderCmdk(query) {
+      const q = query.trim().toLowerCase();
+      cmdkResults = q
+        ? cmdkItems.filter(function (it) {
+            return (it.label + " " + it.hint).toLowerCase().indexOf(q) !== -1;
+          })
+        : cmdkItems.slice();
+      cmdkActive = 0;
+      cmdkList.innerHTML = "";
+      if (!cmdkResults.length) {
+        const empty = document.createElement("li");
+        empty.className = "cmdk-empty";
+        empty.textContent = 'No results for "' + query.trim() + '"';
+        cmdkList.appendChild(empty);
+        cmdkInput.setAttribute("aria-activedescendant", "");
+        return;
+      }
+      cmdkResults.forEach(function (item, index) {
+        const li = document.createElement("li");
+        li.className = "cmdk-item";
+        li.id = "cmdk-opt-" + index;
+        li.setAttribute("role", "option");
+        li.setAttribute("aria-selected", index === 0 ? "true" : "false");
+        const label = document.createElement("span");
+        label.className = "cmdk-item-label";
+        label.textContent = item.label;
+        const hint = document.createElement("span");
+        hint.className = "cmdk-item-hint";
+        hint.textContent = item.hint;
+        li.appendChild(label);
+        li.appendChild(hint);
+        li.addEventListener("mousemove", function () { setCmdkActive(index); });
+        li.addEventListener("click", function () {
+          closeCmdk();
+          item.run();
+        });
+        cmdkList.appendChild(li);
+      });
+      setCmdkActive(0);
+    }
+
+    function openCmdk() {
+      if (!cmdkOverlay.hidden) return;
+      cmdkLastFocus = document.activeElement;
+      cmdkOverlay.hidden = false;
+      document.body.classList.add("cmdk-open");
+      cmdkInput.setAttribute("aria-expanded", "true");
+      cmdkInput.value = "";
+      renderCmdk("");
+      cmdkInput.focus();
+    }
+
+    function closeCmdk() {
+      if (cmdkOverlay.hidden) return;
+      cmdkOverlay.hidden = true;
+      document.body.classList.remove("cmdk-open");
+      cmdkInput.setAttribute("aria-expanded", "false");
+      if (cmdkLastFocus && typeof cmdkLastFocus.focus === "function") cmdkLastFocus.focus();
+    }
+
+    // Make the trigger visible only once JS is active.
+    cmdkTrigger.hidden = false;
+    const kbd = cmdkTrigger.querySelector(".cmdk-trigger-kbd");
+    const isMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
+    if (kbd) kbd.textContent = isMac ? "\u2318K" : "Ctrl K";
+
+    cmdkTrigger.addEventListener("click", openCmdk);
+    cmdkClose.addEventListener("click", closeCmdk);
+    cmdkInput.addEventListener("input", function () { renderCmdk(cmdkInput.value); });
+    cmdkOverlay.addEventListener("mousedown", function (e) {
+      if (e.target === cmdkOverlay) closeCmdk();
+    });
+    cmdkOverlay.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.preventDefault(); closeCmdk(); return; }
+      if (e.key === "Tab") {
+        e.preventDefault();
+        (document.activeElement === cmdkInput ? cmdkClose : cmdkInput).focus();
+        return;
+      }
+      if (e.key === "ArrowDown") { e.preventDefault(); setCmdkActive(cmdkActive + 1, true); return; }
+      if (e.key === "ArrowUp") { e.preventDefault(); setCmdkActive(cmdkActive - 1, true); return; }
+      if (e.key === "Enter" && document.activeElement === cmdkInput) {
+        e.preventDefault();
+        const item = cmdkResults[cmdkActive];
+        if (item) { closeCmdk(); item.run(); }
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      const open = !cmdkOverlay.hidden;
+      if ((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K")) {
+        e.preventDefault();
+        if (open) closeCmdk(); else openCmdk();
+        return;
+      }
+      if (open && e.key === "Escape") {
+        e.preventDefault();
+        closeCmdk();
+        return;
+      }
+      if (!open && e.key === "/") {
+        const tag = (e.target && e.target.tagName) || "";
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+        e.preventDefault();
+        openCmdk();
+      }
+    });
+  }
+
 })();
