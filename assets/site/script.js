@@ -419,6 +419,65 @@
     });
   }
 
+
+  /* ---------- Paper figure lightbox ---------- */
+  const figureButtons = Array.from(document.querySelectorAll(".pub-figure-btn"));
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxCount = document.getElementById("lightboxCount");
+  const lightboxClose = document.getElementById("lightboxClose");
+  const lightboxPrev = document.getElementById("lightboxPrev");
+  const lightboxNext = document.getElementById("lightboxNext");
+  const lightboxSource = document.getElementById("lightboxSource");
+
+  if (figureButtons.length && lightbox && lightboxImg && typeof lightbox.showModal === "function") {
+    let figIndex = 0;
+
+    function showFigure(index) {
+      figIndex = (index + figureButtons.length) % figureButtons.length;
+      const btn = figureButtons[figIndex];
+      const sourceImg = btn.querySelector("img");
+      lightboxImg.src = btn.dataset.full || "";
+      lightboxImg.alt = sourceImg ? sourceImg.alt : "";
+      lightboxCaption.textContent = btn.dataset.caption || "";
+      lightboxCount.textContent = (figIndex + 1) + " / " + figureButtons.length;
+      if (lightboxSource) lightboxSource.href = btn.dataset.full || "#";
+    }
+
+    function openLightbox(index) {
+      showFigure(index);
+      if (!lightbox.open) lightbox.showModal();
+      document.body.classList.add("lightbox-open");
+    }
+
+    figureButtons.forEach(function (btn, index) {
+      btn.addEventListener("click", function () { openLightbox(index); });
+    });
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", function () { lightbox.close(); });
+    }
+    if (lightboxPrev) {
+      lightboxPrev.addEventListener("click", function () { showFigure(figIndex - 1); });
+    }
+    if (lightboxNext) {
+      lightboxNext.addEventListener("click", function () { showFigure(figIndex + 1); });
+    }
+    lightbox.addEventListener("close", function () {
+      document.body.classList.remove("lightbox-open");
+    });
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) lightbox.close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!lightbox.open) return;
+      if (e.key === "Escape") { e.preventDefault(); lightbox.close(); return; }
+      if (e.key === "ArrowLeft") { e.preventDefault(); showFigure(figIndex - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); showFigure(figIndex + 1); }
+    });
+  }
+
   /* ---------- Back to top ---------- */
   if (toTopBtn) {
     toTopBtn.addEventListener("click", function () {
@@ -619,6 +678,7 @@
       }
     });
     document.addEventListener("keydown", function (e) {
+      if (lightbox && lightbox.open) return;
       const open = !cmdkOverlay.hidden;
       if ((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K")) {
         e.preventDefault();
