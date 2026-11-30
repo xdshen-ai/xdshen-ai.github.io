@@ -328,6 +328,31 @@ img { display: block; max-width: 100%; }
 .code-block { padding: 22px; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.9; overflow-x: auto; color: #e6e9f5; }
 .c-key { color: #7dd3fc; } .c-str { color: #86efac; } .c-bool { color: #c4b5fd; }
 
+
+/* ---------- About: education & experience ---------- */
+.about-exp {
+  margin-top: 46px; padding-top: 28px;
+  border-top: 1px solid var(--panel-border);
+}
+.about-exp-title {
+  font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.9px;
+  text-transform: uppercase; color: var(--cyan); margin-bottom: 18px;
+}
+.exp-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px;
+}
+.exp-item {
+  border-top: 2px solid var(--panel-border-strong); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.exp-date {
+  font-family: var(--font-mono); font-size: 0.76rem;
+  color: var(--text-faint); line-height: 1.5;
+}
+.exp-item h4 { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.exp-item p { font-size: 0.9rem; color: var(--text-dim); }
+.exp-cn { color: var(--text-faint); font-weight: 500; }
+
 /* Research */
 .research-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .research-card {
@@ -663,6 +688,9 @@ body.cmdk-open { overflow: hidden; }
   .research-grid { grid-template-columns: repeat(2, 1fr); }
   .avatar-ring { width: min(360px, 72vw); }
 }
+@media (max-width: 900px) {
+  .exp-grid { grid-template-columns: 1fr; gap: 18px; }
+}
 @media (max-width: 680px) {
   .nav-links {
     position: fixed; top: 0; right: 0; height: 100vh; height: 100dvh; width: 70%; max-width: 300px;
@@ -757,7 +785,8 @@ body.cmdk-open { overflow: hidden; }
   }
   .stat-num { font-size: 1.5rem; }
   .hero-desc, .about-text p, .about-cn, .research-card p, .pub-authors, .pub-note,
-  .tl-content p, .stat-label, .contact-box > p, .footer { color: #333 !important; }
+  .tl-content p, .stat-label, .contact-box > p, .footer, .exp-date, .exp-item p { color: #333 !important; }
+  .about-exp-title { color: #111 !important; }
   a { color: #111 !important; text-decoration: underline; }
   .pub-item, .research-card, .contact-box, .about-card {
     background: #fff !important; border-color: #bbb !important; box-shadow: none !important; backdrop-filter: none !important;
