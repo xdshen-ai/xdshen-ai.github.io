@@ -562,10 +562,6 @@
         copyText(mailLink.getAttribute("href").replace(/^mailto:/, ""), "Email copied to clipboard");
       });
     }
-    addCmdk("Open CV (PDF)", "Action", function () {
-      closeCmdk();
-      window.open("assets/Resume.pdf", "_blank", "noopener,noreferrer");
-    });
     addCmdk("GitHub profile", "Link", function () {
       closeCmdk();
       window.open("https://github.com/xdshen-ai", "_blank", "noopener,noreferrer");

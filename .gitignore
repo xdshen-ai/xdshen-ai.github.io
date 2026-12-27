@@ -4,3 +4,6 @@ _site/
 .sass-cache/
 .jekyll-cache/
 .jekyll-metadata
+
+# Private CV: never publish
+assets/Resume.pdf
